@@ -14,7 +14,7 @@ Toss Payments API 도입 이후 프론트에서 결제 요청 → 성공 redirec
 
 결제 흐름은 두 갈래로 분리.
 
-1. **백엔드 Mock 결제 흐름**
+1. **백엔드 Mock 결제 흐름 (Toss 미사용)**
     - `ORDER_CREATED` 이벤트 수신
     - 백엔드 내부에서 Mock 결제 성공/실패 처리
     - `PAYMENT_COMPLETED` 또는 `PAYMENT_COMPLETION_FAILED` 이벤트 발행
@@ -28,7 +28,7 @@ Toss Payments API 도입 이후 프론트에서 결제 요청 → 성공 redirec
 
 ## [3] 동작 흐름
 
-- **백엔드 결제 흐름 (Mock 기반)**
+- **백엔드 결제 흐름 (Toss 미사용 Mock 기반)**
     - `PaymentConsumer`가 `ORDER_CREATED` 수신
     - `PaymentEventService`에서 Mock 결제 데이터 생성
     - Kafka로 `PAYMENT_COMPLETED` 또는 `PAYMENT_COMPLETION_FAILED` 발행
@@ -51,7 +51,7 @@ Toss Payments API 도입 이후 프론트에서 결제 요청 → 성공 redirec
 
 ## [5] 개선 결과
 
-- 백엔드 Mock 결제 흐름과 Toss 실결제 흐름을 분리해 테스트 목적과 실사용 목적을 명확히 구분
+- Toss 미사용 Mock 결제 흐름과 Toss 실결제 흐름을 분리해 테스트 목적과 실사용 목적을 명확히 구분
 - Kafka 기반 주문·결제 Saga 흐름 유지
 - Toss 승인 성공 후에도 동일하게 `PAYMENT_COMPLETED` 이벤트를 발행해 주문 완료 흐름으로 연결
 - 승인 실패와 Mock 실패 모두 `PAYMENT_COMPLETION_FAILED` 이벤트로 이어져 주문 취소·보상 흐름과 연결
