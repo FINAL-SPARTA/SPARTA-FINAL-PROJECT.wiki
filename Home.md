@@ -5,7 +5,7 @@ FIX/TeePick은 경기 조회, 좌석 예약, 주문, 결제, 알림을 연결한
 
 ---
 
-## 주요 성과
+## 📊 주요 성과
 
 | 영역 | 개선·해결한 문제 | 효과 |
 |---|---|---|
@@ -24,7 +24,7 @@ FIX/TeePick은 경기 조회, 좌석 예약, 주문, 결제, 알림을 연결한
 | [[Trouble Shooting] 주문 상태 전이 및 금액 계산 구조 문제]([Trouble-Shooting][민수‐Order-도메인]-주문-상태-전이-및-금액-계산-구조-문제) | `ticket-reserved` payload 보강, 주문 금액 계산 책임 정리, 결제 결과에 따른 상태 전이 |
 | [[Trouble Shooting] Payment TossPay 연결]([Trouble-Shooting][민수‐Payment-도메인]-Payment-TossPay-연결) | Toss 미사용 Mock 결제 흐름과 Toss 실결제 흐름 분리, 결제 완료/실패 이벤트 발행 |
 
-## 추천 읽는 순서
+## 📌 추천 읽는 순서
 
 | 순서 | 문서 | 확인할 강점 |
 |---|---|---|
